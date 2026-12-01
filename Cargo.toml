@@ -35,10 +35,10 @@ libm = "=0.2.16"
 parry3d-f64 = { version = "=0.31.1", default-features = false, features = ["required-features", "alloc", "enhanced-determinism"] }
 # Only xtask uses these two, to read the core's compiled code and name its
 # functions (`cargo xtask core-maths`).
-object = { version = "=0.40.0", default-features = false, features = ["read_core", "archive", "elf", "macho", "coff", "std"] }
+object = { version = "=0.41.0", default-features = false, features = ["read_core", "archive", "elf", "macho", "coff", "std"] }
 rustc-demangle = "=0.1.28"
 # Only xtask uses it, to find the links in the docs when it builds the book.
-pulldown-cmark = { version = "=0.13.4", default-features = false }
+pulldown-cmark = { version = "=0.13.6", default-features = false }
 # rustc's own lexer, as rust-analyzer publishes it. Only xtask uses it, so the
 # Review Report reads Rust code exactly as the compiler does (#102). 0.174.0's
 # src/lib.rs is byte for byte compiler/rustc_lexer/src/lib.rs of Rust 1.99.0,
@@ -49,7 +49,7 @@ pulldown-cmark = { version = "=0.13.4", default-features = false }
 ra-ap-rustc_lexer = "=0.174.0"
 # SDL 3.4, built from source and statically linked with only its joystick and
 # HIDAPI parts (ADR-0018). Zlib licence. Only opendrone-input uses it.
-sdl3-sys = { version = "=0.7.2", default-features = false }
+sdl3-sys = { version = "=0.7.3", default-features = false }
 # The game engine, 0.20.0 final (ADR-0021). Only the game uses it (ADR-0003).
 # No default features: only what the game draws with, its window and its
 # keyboard. Not Bevy's audio (the sound is Firewheel's, ADR-0023), nor its
@@ -107,10 +107,10 @@ bevy = { version = "=0.20.0", default-features = false, features = [
 # backend for the sound device; not its tracing, nor its sample player
 # (symphonium) until clips arrive (#75). It borrows bevy_platform 0.19, which
 # needn't match the game's Bevy.
-firewheel = { version = "=0.14.0", default-features = false, features = ["std", "cpal"] }
+firewheel = { version = "=0.15.0", default-features = false, features = ["std", "cpal"] }
 # The latest Quad state, handed to the sound's own thread with no waiting
 # (MPL-2.0). Firewheel itself uses it.
-triple_buffer = "=9.0.0"
+triple_buffer = "=9.0.1"
 # Firewheel's buffer views, so the Quad's sound can be made with no sound
 # device, in tests (ADR-0023).
 audioadapter-buffers = { version = "=5.2.0", default-features = false, features = ["std"] }
@@ -128,10 +128,10 @@ toml_edit = "=0.25.15"
 # manifest's checksum and to take a file out of the zip ambientCG gives (#63).
 # MIT or Apache-2.0, and MIT. The zip crate keeps only deflate, in pure Rust.
 sha2 = "=0.11.1"
-zip = { version = "=9.0.5", default-features = false, features = ["deflate-flate2"] }
+zip = { version = "=9.9.0", default-features = false, features = ["deflate-flate2"] }
 # The zip crate leaves the inflate backend to its user: Rust's own, miniz_oxide.
 # The game uses it too, to inflate a Map's light atlas (#294).
-flate2 = { version = "=1.1.10", default-features = false, features = ["rust_backend"] }
+flate2 = { version = "=1.1.11", default-features = false, features = ["rust_backend"] }
 
 # Every crate takes these lints with `[lints] workspace = true`, except
 # opendrone-input and the game, which may use `unsafe` to talk to SDL and the
