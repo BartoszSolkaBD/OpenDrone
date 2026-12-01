@@ -117,7 +117,7 @@ audioadapter-buffers = { version = "=5.2.0", default-features = false, features 
 # The GPU's own timestamps, to measure what the FPV Camera costs a frame: the
 # same wgpu Bevy 0.20.0 draws with, whose query types it doesn't re-export.
 # Only the game uses it.
-wgpu = { version = "=30.0.1", default-features = false }
+wgpu = { version = "=30.0.2", default-features = false }
 serde_json = "=1.0.154"
 toml = "=1.1.6"
 # The format migration steps rewrite Scenario and Pack files with it, keeping
